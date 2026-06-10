@@ -27,10 +27,10 @@ void loop() {
     else if (cmd == 'l') { 
         left();
     }
-    else if (cmd == 'lr') { 
+    else if (cmd == 'L') { 
         left_right(); 
     }
-    else if (cmd == 'rl') { 
+    else if (cmd == 'R') { 
         right_left(); 
     }
     else if (cmd == 'd') { 

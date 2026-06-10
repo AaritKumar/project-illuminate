@@ -11,7 +11,7 @@ CORS(app)
 arduino = serial.Serial("COM3", 9600, timeout=1)
 time.sleep(2)
 
-COMMANDS = ['r', 'l', 'lr', 'rl', 'd', 'u']
+COMMANDS = ['r', 'l', 'L', 'R', 'd', 'u']
 running = False
 
 def animation_loop():
