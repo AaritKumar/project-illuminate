@@ -5,36 +5,31 @@
 </head>
 <body>
 
-<div id="player"></div>
+
+<video id="myVideo" width="854" height="480" controls>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
 
 <script>
-  var tag = document.createElement('script');
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
+  var video = document.getElementById('myVideo');
 
-  var player;
 
-  function onYouTubeIframeAPIReady() {
-    player = new YT.Player('player', {
-      height: '480',
-      width: '854',
-      videoId: 'dQw4w9WgXcQ',
-      events: {
-        onStateChange: onPlayerStateChange
-      }
-    });
-  }
+  video.addEventListener('play', function() {
+    fetch('http://localhost:5000/play');
+  });
 
-  function onPlayerStateChange(event) {
-    if (event.data === YT.PlayerState.PLAYING) {
-      fetch('http://localhost:5000/play');
-    }
-    if (event.data === YT.PlayerState.PAUSED ||
-        event.data === YT.PlayerState.ENDED) {
-      fetch('http://localhost:5000/pause');
-    }
-  }
+
+  video.addEventListener('pause', function() {
+    fetch('http://localhost:5000/pause');
+  });
+
+
+  video.addEventListener('ended', function() {
+    fetch('http://localhost:5000/pause');
+  });
 </script>
+
 
 </body>
 </html>
