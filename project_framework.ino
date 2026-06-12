@@ -14,14 +14,12 @@ void setup() {
 }
 
 
+
+
 void loop() {
   if (Serial.available() > 0) {
     char cmd = Serial.read();
-    if (cmd == 'p') {
-      pulseout();
-      pulsein();
-    }
-    else if (cmd == 'r') {
+    if (cmd == 'r') {
         right();
         FastLED.delay(424.7);
     }
@@ -47,22 +45,36 @@ void loop() {
     }
     else if (cmd == 'D') {
         downhands();
-        FastLED.delay(424.7);  
+        FastLED.delay(136.6);  
+        downhands_p2();
+        FastLED.delay(136.6);  
+        downhands_p3();
+        FastLED.delay(136.6);  
     }
     else if (cmd == 'U') {
         uphands();
-        FastLED.delay(424.7);  
+        FastLED.delay(136.6);  
+        uphands_p2();
+        FastLED.delay(136.6);  
+        uphands_p3();
+        FastLED.delay(136.6);  
     }
     else if (cmd == 'c') {
         left_right_dancing();
-        FastLED.delay(424.7);  
+        FastLED.delay(136.6);  
+        left_right_dancing_p2();
+        FastLED.delay(136.6);  
+        left_right_dancing_p3();
+        FastLED.delay(136.6);  
     }
     else if (cmd == 'h') {
         right_left_dancing();
-        FastLED.delay(424.7);  
+        FastLED.delay(136.6);  
+        right_left_dancing_p2();
+        FastLED.delay(136.6);  
+        right_left_dancing_p3();
+        FastLED.delay(136.6);  
     }
-
-
 
 
   }

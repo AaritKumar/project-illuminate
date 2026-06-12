@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 from flask_cors import CORS
 import serial
 import random
@@ -17,7 +17,7 @@ time.sleep(2)
 COMMANDS = ['r', 'l', 'L', 'R', 'd', 'u', 'U', 'D', 'c', 'h']
 running = False
 
-
+#Function to make Stick Man dance
 def animation_loop():
     global running
     print("Dancing")
@@ -29,7 +29,7 @@ def animation_loop():
         print(cmd.encode())
         time.sleep(0.5347)
 
-
+#Function for if video is played
 @app.route("/play")
 def play():
     global running
@@ -38,12 +38,21 @@ def play():
     t.start()
     return "play"
 
-
+#Function for if video is paused
 @app.route("/pause")
 def pause():
     global running
     running = False
     return "pause"
+
+#Function for using ML Model to identify moves
+@app.route("/identify", methods=["POST"])
+def identify():
+    data = request.get_json()
+    command = data.get("command")
+    if command in ["L", "R"]:
+        arduino.write(command.encode())
+    return "Identified", 204
 
 
 if __name__ == "__main__":

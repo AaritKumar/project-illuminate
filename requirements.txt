@@ -1,3 +1,9 @@
 flask
 flask-cors
 pyserial
+numpy
+tensorflow
+opencv-python
+requests
+pillow
+scipy
