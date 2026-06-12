@@ -41,7 +41,7 @@ while True:
 
     curr_time = time.time()
 
-    #Sending Comman to Flask
+    #Sending Command to Flask
     if command is not None and confidence >= threshold:
         if curr_time - prev_time >= 2:
             try:
@@ -50,7 +50,7 @@ while True:
             except:
                 pass
     
-    #Display Text on Webcam
+    #Display Text on Webcam (Temp)
     if confidence >= threshold:
         color = (0, 255, 0)
     else:
